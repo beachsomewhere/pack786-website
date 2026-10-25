@@ -856,5 +856,33 @@
     "location": "Castle Rock Library",
     "description": "Webelos den meeting.",
     "confirmed": true
+  },
+  {
+    "slug": "butterbraid-sale-2026-11-07",
+    "name": "Butterbraid Fundraiser Sale",
+    "category": "Fundraiser",
+    "programYear": "2026-2027",
+    "status": "Confirmed",
+    "date": "2026-11-07",
+    "dateLabel": "Saturday, 11/7/2026",
+    "startTime": "10:00 AM",
+    "endTime": "12:00 PM",
+    "location": "King Soopers Marketplace, 5544 Promenade Pkwy, Castle Rock, CO 80108",
+    "description": "Butterbraid fundraiser sales table outside King Soopers Marketplace. Scouts should be in uniform.",
+    "confirmed": true
+  },
+  {
+    "slug": "butterbraid-sale-2026-11-14",
+    "name": "Butterbraid Fundraiser Sale",
+    "category": "Fundraiser",
+    "programYear": "2026-2027",
+    "status": "Confirmed",
+    "date": "2026-11-14",
+    "dateLabel": "Saturday, 11/14/2026",
+    "startTime": "10:00 AM",
+    "endTime": "12:00 PM",
+    "location": "King Soopers Marketplace, 5544 Promenade Pkwy, Castle Rock, CO 80108",
+    "description": "Butterbraid fundraiser sales table outside King Soopers Marketplace. Scouts should be in uniform.",
+    "confirmed": true
   }
 ]
