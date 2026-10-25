@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Leadership" };
 const LEADERS = [
   { name: "Kyle Barnes", role: "Cubmaster", email: "kylecbarnes@gmail.com", phone: "720-320-9648", photo: "/media/leaders/kyle-barnes.jpg" },
   { name: "Colby Young", role: "Committee Chair", email: "colbypyoung@gmail.com", photo: "/media/leaders/colby-young.jpg" },
-  { name: "Tiffany Reyes", role: "Treasurer", email: "tandbreyes@me.com", photo: "/media/leaders/tiffany-reyes.jpg" },
+  { name: "Tiffany Reyes", role: "Treasurer", email: "CubScoutPack786Treasurer@gmail.com", photo: "/media/leaders/tiffany-reyes.jpg" },
   { name: "Sarah Humbargar", role: "Recruitment Chair", email: "sarah.humbargar@gmail.com", photo: "/media/leaders/sarah-humbargar.jpg" },
   { name: "Josh Barnes", role: "Lion Den Leader", grade: "Kindergarten", email: "joshua.b.barnes@gmail.com" },
   { name: "Ryan Means", role: "Wolf Den Leader", grade: "2nd Grade", email: "scouting@means.tech", photo: "/media/leaders/ryan-means.jpg" },
@@ -14,6 +14,22 @@ const LEADERS = [
   { name: "Matt Finuf", role: "Webelos Den Leader", grade: "4th Grade", email: "matt.finuf@gmail.com", photo: "/media/leaders/matt-finuf.jpg" },
   { name: "Daniel McElwaine", role: "AOL Den Leader", grade: "5th Grade", email: "Disco73@msn.com" },
 ];
+
+/** An email with an explicit break opportunity before the "@", so a long address
+ *  wraps at the domain boundary ("CubScoutPack786Treasurer" / "@gmail.com")
+ *  rather than mid-word. `break-words` on the link stays as the fallback for a
+ *  local part that is itself wider than the card. */
+function EmailText({ email }: { email: string }) {
+  const at = email.indexOf("@");
+  if (at === -1) return <>{email}</>;
+  return (
+    <>
+      {email.slice(0, at)}
+      <wbr />
+      {email.slice(at)}
+    </>
+  );
+}
 
 function initials(name: string) {
   return name
@@ -47,8 +63,12 @@ export default function LeadershipPage() {
             <p className="mt-4 font-display font-bold text-trail-blue">{leader.name}</p>
             <p className="text-sm text-trail-ink/60">{leader.role}</p>
             {leader.grade && <p className="text-sm text-trail-ink/60">{leader.grade}</p>}
-            <a href={`mailto:${leader.email}`} className="mt-2 inline-block text-sm underline">
-              {leader.email}
+            {/* An email is one unbreakable token (no spaces, and browsers don't
+                break at "@" or "."), so a long one overflows the card at any width
+                unless it is allowed to wrap. Block, not inline-block: a
+                shrink-to-fit box ignores `break-words` when sizing itself. */}
+            <a href={`mailto:${leader.email}`} className="mt-2 block break-words text-xs underline">
+              <EmailText email={leader.email} />
             </a>
             {leader.phone && <p className="mt-1 text-sm text-trail-ink/60">{leader.phone}</p>}
           </div>
