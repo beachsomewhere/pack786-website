@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import EventCard from "@/components/EventCard";
+import CopyFeedUrl from "@/components/CopyFeedUrl";
 import { getAllEvents } from "@/lib/events";
 import EventFilters from "./EventFilters";
 
@@ -34,17 +35,11 @@ export default async function EventsPage({
           Add this once and every event automatically stays up to date in your own calendar app — if a
           date, time, or location changes, you'll see it without having to re-add anything.
         </p>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
+        <div className="mt-4">
           <a href="webcal://pack786.com/calendar.ics" className="btn-primary">Subscribe (Apple/Outlook)</a>
-          <a
-            href="https://pack786.com/calendar.ics"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm underline"
-          >
-            Copy feed URL for Google Calendar
-          </a>
         </div>
+        <p className="mt-4 text-sm font-medium text-trail-ink/70">For Google Calendar, copy this feed URL:</p>
+        <CopyFeedUrl />
         <p className="mt-2 text-xs text-trail-ink/50">
           In Google Calendar: Other calendars (+) → From URL → paste the link above.
         </p>
